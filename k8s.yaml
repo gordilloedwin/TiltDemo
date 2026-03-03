@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tiltdemo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tiltdemo
+  template:
+    metadata:
+      labels:
+        app: tiltdemo
+    spec:
+      containers:
+      - name: tiltdemo
+        image: tiltdemo:dev
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tiltdemo
+spec:
+  type: ClusterIP
+  selector:
+    app: tiltdemo
+  ports:
+  - port: 80
+    targetPort: 8080
